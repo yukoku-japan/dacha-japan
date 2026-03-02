@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本ダーチャ協会 設立準備委員会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700;900&family=Shippori+Mincho:wght@400;500;700;800&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #2d1e0f;
+    --bark: #4a2c0a;
+    --moss: #3d5a2a;
+    --leaf: #5a7a3a;
+    --sage: #7a9a5a;
+    --mist: #c8d4b8;
+    --cream: #f2ead8;
+    --parchment: #e8dcc8;
+    --gold: #c8a44a;
+    --rust: #8a4a1a;
+    --sky: #7a9aaa;
+    --ink: #1a140a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(45, 30, 15, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 164, 74, 0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    line-height: 1.4;
+  }
+
+  .nav-logo span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--mist);
+    letter-spacing: 0.2em;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    transition: color 0.3s;
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--soil);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(93, 120, 58, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(74, 44, 10, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, rgba(45, 30, 15, 0.9) 0%, transparent 100%);
+  }
+
+  /* Animated roots/vines */
+  .hero-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.18;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 8vw;
+    max-width: 900px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+    opacity: 0;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    animation: fadeUp 1.2s 0.3s ease both;
+    opacity: 0;
+  }
+
+  .hero-title .accent {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+    color: var(--mist);
+    line-height: 2;
+    max-width: 540px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 1.2s 0.45s ease both;
+    opacity: 0;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 1.2s 0.6s ease both;
+    opacity: 0;
+  }
+
+  .badge {
+    padding: 0.5rem 1.4rem;
+    border: 1px solid rgba(200, 164, 74, 0.5);
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    border-radius: 2px;
+    background: rgba(200, 164, 74, 0.08);
+  }
+
+  .badge.coming {
+    border-color: rgba(200, 212, 184, 0.3);
+    color: var(--mist);
+    background: rgba(200, 212, 184, 0.05);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--mist);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    opacity: 0.6;
+    animation: fadeUp 1.2s 1s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(0.7); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; overflow: hidden; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7rem 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    color: var(--sage);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    color: var(--soil);
+  }
+
+  /* ── CONCEPT SECTION ── */
+  .concept {
+    background: var(--parchment);
+  }
+
+  .concept::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--moss), var(--gold), var(--rust));
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .concept-text p {
+    font-size: 1rem;
+    line-height: 2.1;
+    color: var(--bark);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .concept-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .concept-circle {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(90, 122, 58, 0.3);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slowRotate 30s linear infinite;
+  }
+
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .concept-circle::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(200, 164, 74, 0.2);
+  }
+
+  .concept-circle-inner {
+    animation: slowRotate 30s linear infinite reverse;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .concept-circle-inner svg {
+    width: 120px;
+    height: 120px;
+    opacity: 0.7;
+  }
+
+  .concept-circle-text {
+    position: absolute;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: var(--sage);
+  }
+
+  /* Orbit dots */
+  .orbit-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ── VALUES ── */
+  .values {
+    background: var(--soil);
+    color: var(--cream);
+  }
+
+  .values .section-title { color: var(--cream); }
+  .values .section-tag { color: var(--sage); }
+  .values .section-tag::before { background: var(--sage); }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+
+  .value-card {
+    background: rgba(255,255,255,0.03);
+    padding: 3rem 2.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.4s, border-color 0.4s;
+    cursor: default;
+  }
+
+  .value-card:hover {
+    background: rgba(90, 122, 58, 0.12);
+    border-color: rgba(90, 122, 58, 0.3);
+  }
+
+  .value-num {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 3rem;
+    color: rgba(200, 164, 74, 0.2);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .value-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .value-desc {
+    font-size: 0.88rem;
+    color: rgba(200, 212, 184, 0.7);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* ── MAP SECTION ── */
+  .map-section {
+    background: var(--cream);
+    padding: 7rem 0;
+  }
+
+  .map-section .section-inner {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .map-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .japan-map-wrap {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Animated pulse dots on Japan map */
+  .map-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--moss);
+    transform: translate(-50%, -50%);
+  }
+
+  .map-dot::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: rgba(61, 90, 42, 0.3);
+    animation: pulse 2.5s ease-out infinite;
+  }
+
+  .map-dot::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: rgba(61, 90, 42, 0.15);
+    animation: pulse 2.5s 0.5s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .map-label {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 0.82rem;
+    color: var(--bark);
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+  }
+
+  /* ── MEMBERSHIP ── */
+  .membership {
+    background: linear-gradient(160deg, var(--moss) 0%, var(--soil) 100%);
+    color: var(--cream);
+  }
+
+  .membership .section-title { color: var(--cream); }
+  .membership .section-tag::before { background: var(--gold); }
+  .membership .section-tag { color: var(--gold); }
+
+  .membership-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .member-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 3rem;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, background 0.4s;
+  }
+
+  .member-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--sage));
+  }
+
+  .member-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .member-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .member-name {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .member-fee {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .member-fee-note {
+    font-size: 0.75rem;
+    color: rgba(200, 212, 184, 0.6);
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .member-benefits {
+    list-style: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .member-benefits li {
+    font-size: 0.85rem;
+    color: rgba(200, 212, 184, 0.8);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .member-benefits li::before {
+    content: '✦';
+    font-size: 0.5rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    font-family: 'Noto Serif JP', serif;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--soil);
+    border: none;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #d4b060;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200, 164, 74, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .coming-soon-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(45, 30, 15, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .coming-soon-tag {
+    background: rgba(200, 164, 74, 0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.8rem 2.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.4em;
+    font-family: 'Zen Old Mincho', serif;
+    transform: rotate(-2deg);
+  }
+
+  /* ── SURVEY ── */
+  .survey {
+    background: var(--parchment);
+    border-top: 1px solid rgba(90, 122, 58, 0.15);
+  }
+
+  .survey-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .survey-form {
+    background: white;
+    border: 1px solid rgba(90, 122, 58, 0.15);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .survey-form::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--moss), var(--gold));
+  }
+
+  .survey-form h3 {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--soil);
+  }
+
+  .survey-form .form-note {
+    font-size: 0.78rem;
+    color: var(--sage);
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .form-row {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--bark);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(90, 122, 58, 0.2);
+    background: var(--cream);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+    border-radius: 2px;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--moss);
+    background: white;
+  }
+
+  .form-textarea { min-height: 100px; resize: vertical; }
+
+  .form-coming {
+    position: absolute;
+    inset: 0;
+    background: rgba(242, 234, 216, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    backdrop-filter: blur(3px);
+  }
+
+  .form-coming-icon {
+    font-size: 2.5rem;
+    opacity: 0.4;
+  }
+
+  .form-coming-text {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.1rem;
+    color: var(--bark);
+    letter-spacing: 0.3em;
+  }
+
+  .form-coming-sub {
+    font-size: 0.75rem;
+    color: var(--sage);
+    letter-spacing: 0.15em;
+  }
+
+  /* ── VISION TIMELINE ── */
+  .timeline {
+    background: var(--cream);
+  }
+
+  .timeline-items {
+    position: relative;
+    margin-top: 4rem;
+    padding-left: 3rem;
+  }
+
+  .timeline-items::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--moss), var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3.5rem;
+    padding-left: 2.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px rgba(200, 164, 74, 0.3);
+  }
+
+  .timeline-date {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--bark);
+    line-height: 1.9;
+    opacity: 0.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--mist);
+    padding: 5rem 4rem 3rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .footer-logo {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-desc {
+    font-size: 0.8rem;
+    line-height: 1.9;
+    opacity: 0.5;
+    font-weight: 300;
+    max-width: 320px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    font-size: 0.82rem;
+    padding: 0.4rem 0;
+    opacity: 0.5;
+    cursor: default;
+    transition: opacity 0.2s;
+  }
+
+  .footer-col li:hover { opacity: 0.9; }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    opacity: 0.3;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .section-inner { padding: 5rem 2rem; }
+    .concept-grid,
+    .membership-grid,
+    .survey-inner,
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .concept-circle { width: 260px; height: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    日本ダーチャ協会
+    <span>設立準備委員会</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#concept">コンセプト</a></li>
+    <li><a href="#values">理念</a></li>
+    <li><a href="#membership">賛助会員</a></li>
+    <li><a href="#survey">アンケート</a></li>
+    <li><a href="#vision">ビジョン</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative SVG vines/roots -->
+  <svg class="hero-svg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <style>
+        .vine { fill: none; stroke: #5a7a3a; stroke-width: 1.5; }
+        .vine-thin { fill: none; stroke: #c8a44a; stroke-width: 0.8; }
+      </style>
+    </defs>
+    <!-- Organic branching paths -->
+    <path class="vine" d="M0,900 Q200,700 180,500 Q160,300 300,200 Q420,100 500,50"/>
+    <path class="vine" d="M180,500 Q260,480 320,440 Q380,400 420,360"/>
+    <path class="vine" d="M300,200 Q350,250 330,310"/>
+    <path class="vine-thin" d="M1400,900 Q1200,700 1220,500 Q1240,300 1100,150 Q980,50 900,20"/>
+    <path class="vine-thin" d="M1220,500 Q1140,460 1080,430"/>
+    <path class="vine-thin" d="M1100,150 Q1050,200 1070,260"/>
+    <!-- Seeds -->
+    <circle cx="500" cy="50" r="4" fill="#c8a44a" opacity="0.6"/>
+    <circle cx="420" cy="360" r="3" fill="#5a7a3a" opacity="0.6"/>
+    <circle cx="330" cy="310" r="3" fill="#5a7a3a" opacity="0.6"/>
+    <circle cx="900" cy="20" r="4" fill="#c8a44a" opacity="0.4"/>
+    <circle cx="1080" cy="430" r="3" fill="#5a7a3a" opacity="0.4"/>
+    <!-- Field lines at bottom -->
+    <g opacity="0.3">
+      <path class="vine" d="M0,820 Q350,800 700,810 Q1050,820 1400,800"/>
+      <path class="vine" d="M0,850 Q350,830 700,840 Q1050,850 1400,830"/>
+      <path class="vine" d="M0,880 Q350,860 700,870 Q1050,880 1400,860"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">NPO法人設立準備委員会 — 2026</p>
+    <h1 class="hero-title">
+      大地に根ざす、<br>
+      <span class="accent">日本のダーチャ。</span>
+    </h1>
+    <p class="hero-subtitle">
+      自然農法と農的生活を、日本全国の市民へ。<br>
+      ロシア発の「ダーチャ文化」を日本の風土で育て、<br>
+      持続可能なコミュニティを共につくります。
+    </p>
+    <div class="hero-badges">
+      <span class="badge">特定非営利活動法人 設立準備中</span>
+      <span class="badge coming">賛助会員 募集準備中</span>
+      <span class="badge coming">アンケート 準備中</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+  <div class="section-inner">
+    <div class="concept-grid">
+      <div class="concept-text reveal">
+        <p class="section-tag">CONCEPT</p>
+        <h2 class="section-title">ダーチャとは<br>何か。</h2>
+        <div class="divider"></div>
+        <p>
+          「ダーチャ（Дача）」とは、ロシア語で「菜園付き別荘」を意味します。都市近郊に小さな土地と小屋を持ち、週末や休暇に野菜・果物を自ら育て、家族や仲間と自然の中で過ごすライフスタイルです。
+        </p>
+        <p>
+          ロシアをはじめ東欧・北欧の市民に広く根付いたこの文化は、食料自給・健康増進・コミュニティ形成・環境保全など、現代社会の課題に対する実践的な答えとして、今、世界中で再評価されています。
+        </p>
+        <p>
+          日本ダーチャ協会は、この精神を日本の風土と文化に根付かせ、<strong>自然農法による農的生活</strong>を全国の市民が実践できる社会を目指します。
+        </p>
+      </div>
+      <div class="concept-visual reveal reveal-delay-2">
+        <div class="concept-circle">
+          <div class="concept-circle-inner">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stylized seedling/dacha icon -->
+              <circle cx="60" cy="60" r="55" stroke="#3d5a2a" stroke-width="0.8" stroke-dasharray="4 3"/>
+              <!-- Ground -->
+              <path d="M20 78 Q60 72 100 78" stroke="#4a2c0a" stroke-width="2" fill="none"/>
+              <!-- Stem -->
+              <line x1="60" y1="78" x2="60" y2="45" stroke="#3d5a2a" stroke-width="2.5"/>
+              <!-- Left branch -->
+              <path d="M60 60 Q44 52 38 40" stroke="#5a7a3a" stroke-width="2" fill="none"/>
+              <!-- Right branch -->
+              <path d="M60 55 Q74 48 80 36" stroke="#5a7a3a" stroke-width="2" fill="none"/>
+              <!-- Leaves -->
+              <ellipse cx="38" cy="38" rx="9" ry="6" fill="#5a7a3a" opacity="0.8" transform="rotate(-30 38 38)"/>
+              <ellipse cx="80" cy="34" rx="9" ry="6" fill="#5a7a3a" opacity="0.8" transform="rotate(20 80 34)"/>
+              <!-- Crown leaf -->
+              <ellipse cx="60" cy="40" rx="10" ry="7" fill="#3d5a2a" opacity="0.9" transform="rotate(-5 60 40)"/>
+              <!-- Roots -->
+              <path d="M60 78 Q52 84 48 92" stroke="#4a2c0a" stroke-width="1.5" fill="none"/>
+              <path d="M60 78 Q68 84 72 92" stroke="#4a2c0a" stroke-width="1.5" fill="none"/>
+              <path d="M60 78 Q60 86 60 94" stroke="#4a2c0a" stroke-width="1.5" fill="none"/>
+              <!-- House shape at top -->
+              <path d="M50 44 L60 34 L70 44" stroke="#c8a44a" stroke-width="1.5" fill="none" opacity="0.6"/>
+              <!-- Sun -->
+              <circle cx="88" cy="25" r="5" fill="#c8a44a" opacity="0.4"/>
+              <g stroke="#c8a44a" stroke-width="0.8" opacity="0.4">
+                <line x1="88" y1="16" x2="88" y2="13"/>
+                <line x1="88" y1="34" x2="88" y2="37"/>
+                <line x1="79" y1="25" x2="76" y2="25"/>
+                <line x1="97" y1="25" x2="100" y2="25"/>
+                <line x1="82" y1="19" x2="80" y2="17"/>
+                <line x1="94" y1="31" x2="96" y2="33"/>
+                <line x1="94" y1="19" x2="96" y2="17"/>
+                <line x1="82" y1="31" x2="80" y2="33"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Orbit text labels -->
+          <span class="concept-circle-text" style="top: 10%; left: 50%; transform: translateX(-50%)">自然農法</span>
+          <span class="concept-circle-text" style="top: 50%; right: -8px">コミュニティ</span>
+          <span class="concept-circle-text" style="bottom: 10%; left: 50%; transform: translateX(-50%)">食料自給</span>
+          <span class="concept-circle-text" style="top: 50%; left: -40px">環境保全</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <div class="section-inner">
+    <p class="section-tag reveal">PHILOSOPHY</p>
+    <h2 class="section-title reveal reveal-delay-1">わたしたちの<br>三つの柱。</h2>
+    <div class="values-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-num">01</div>
+        <div class="value-title">大地とつながる</div>
+        <p class="value-desc">
+          自然農法を通じて、市民が土に触れ、季節のリズムの中で生きる喜びを取り戻します。農薬・化学肥料に頼らない農業が、土壌と生態系の健全性を守ります。
+        </p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-num">02</div>
+        <div class="value-title">つながりをつくる</div>
+        <p class="value-desc">
+          ダーチャコミュニティは、世代・背景を超えた人々が集い、知恵・労働・収穫を分かち合う場です。孤立した現代社会に、新しいつながりの形を提案します。
+        </p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-num">03</div>
+        <div class="value-title">未来へ手渡す</div>
+        <p class="value-desc">
+          食と農の知恵、自然との共生の知恵を次世代へ。持続可能な暮らしのモデルを日本各地に広げ、豊かな社会の礎を子どもたちへ受け継ぎます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="map">
+  <div class="section-inner">
+    <div class="map-header reveal">
+      <p class="section-tag" style="justify-content:center">NATIONWIDE</p>
+      <h2 class="section-title">日本全国に、<br>ダーチャの種を蒔く。</h2>
+      <div class="divider" style="margin: 1.5rem auto 0;"></div>
+    </div>
+
+    <div class="japan-map-wrap reveal reveal-delay-1">
+      <!-- Japan SVG Map (simplified) -->
+      <svg viewBox="0 0 700 650" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;opacity:0.9">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Hokkaido -->
+        <path d="M420,55 Q460,45 510,55 Q545,65 555,90 Q565,115 540,135 Q510,155 475,150 Q445,145 430,125 Q415,105 410,85 Q408,68 420,55Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Honshu main body -->
+        <path d="M280,170 Q310,155 340,160 Q380,168 400,185 Q430,205 440,235 Q450,265 435,295 Q415,325 390,345 Q360,365 330,370 Q295,375 265,360 Q235,345 220,315 Q205,285 210,255 Q218,220 240,200 Q260,182 280,170Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Tohoku extension -->
+        <path d="M340,160 Q360,140 375,120 Q390,100 400,80 Q408,62 415,75 Q420,90 415,110 Q405,135 390,150 Q375,165 360,168Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Chubu/Kanto extension right -->
+        <path d="M435,235 Q465,225 490,240 Q510,255 505,280 Q498,305 475,310 Q450,315 435,295Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Chugoku/Kinki extension -->
+        <path d="M265,360 Q240,375 215,385 Q188,393 175,378 Q162,362 170,345 Q180,328 200,322 Q225,318 245,330Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Shikoku -->
+        <path d="M240,415 Q270,405 295,415 Q315,425 315,445 Q314,462 295,470 Q272,476 250,465 Q230,453 228,435 Q227,420 240,415Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.75"/>
+        <!-- Kyushu -->
+        <path d="M160,415 Q190,405 210,420 Q228,435 225,460 Q220,485 200,498 Q178,508 158,498 Q138,486 132,462 Q128,440 140,425 Q150,416 160,415Z" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1.5" opacity="0.85"/>
+        <!-- Okinawa (small) -->
+        <ellipse cx="145" cy="585" rx="22" ry="10" fill="#c8d4b8" stroke="#7a9a5a" stroke-width="1" opacity="0.65"/>
+        <!-- Sea subtle lines -->
+        <g opacity="0.08" stroke="#7a9aaa" stroke-width="1">
+          <path d="M50,200 Q150,180 200,250"/>
+          <path d="M550,200 Q600,250 580,320"/>
+          <path d="M100,500 Q120,550 160,570"/>
+        </g>
+
+        <!-- Pulse dots: major regions -->
+        <!-- Hokkaido (Sapporo area) -->
+        <g filter="url(#glow)">
+          <circle cx="480" cy="100" r="7" fill="#3d5a2a" opacity="0.9"/>
+          <circle cx="480" cy="100" r="14" fill="#3d5a2a" opacity="0.2">
+            <animate attributeName="r" from="7" to="25" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.5" to="0" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- Tohoku -->
+        <g filter="url(#glow)">
+          <circle cx="385" cy="130" r="6" fill="#3d5a2a" opacity="0.9"/>
+          <circle cx="385" cy="130" r="12" fill="#3d5a2a" opacity="0.2">
+            <animate attributeName="r" from="6" to="22" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.5" to="0" dur="2.8s" begin="0.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- Kanto (Tokyo) -->
+        <g filter="url(#glow)">
+          <circle cx="468" cy="258" r="8" fill="#c8a44a" opacity="0.9"/>
+          <circle cx="468" cy="258" r="16" fill="#c8a44a" opacity="0.2">
+            <animate attributeName="r" from="8" to="28" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.5" to="0" dur="2.2s" begin="0.2s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- Kinki (Osaka/Kyoto) -->
+        <g filter="url(#glow)">
+          <circle cx="310" cy="310" r="7" fill="#3d5a2a" opacity="0.9"/>
+          <circle cx="310" cy="310" r="14" fill="#3d5a2a" opacity="0.2">
+            <animate attributeName="r" from="7" to="24" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.5" to="0" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- Kyushu (Fukuoka) -->
+        <g filter="url(#glow)">
+          <circle cx="175" cy="447" r="8" fill="#c8a44a" opacity="0.9"/>
+          <circle cx="175" cy="447" r="16" fill="#c8a44a" opacity="0.2">
+            <animate attributeName="r" from="8" to="28" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.5" to="0" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- Legend -->
+        <g>
+          <circle cx="560" cy="540" r="6" fill="#c8a44a"/>
+          <text x="575" y="545" font-size="11" fill="#4a2c0a" font-family="serif" opacity="0.8">主要都市</text>
+          <circle cx="560" cy="565" r="6" fill="#3d5a2a"/>
+          <text x="575" y="570" font-size="11" fill="#4a2c0a" font-family="serif" opacity="0.8">普及拠点（予定）</text>
+        </g>
+      </svg>
+
+      <p class="map-label">全国各地に「ダーチャコミュニティ」の拠点を設立し、自然農法の輪を広げていきます</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="section-inner">
+    <p class="section-tag reveal">MEMBERSHIP</p>
+    <h2 class="section-title reveal reveal-delay-1">賛助会員を<br>募集します。</h2>
+    <p style="color:rgba(200,212,184,0.7);font-size:0.9rem;line-height:2;max-width:560px;margin-top:1rem" class="reveal reveal-delay-2">
+      日本ダーチャ協会の活動に賛同し、設立をご支援いただける賛助会員を募集します。
+      皆さまのご参加が、日本全国に農的生活の文化を根付かせる力となります。
+    </p>
+    <div class="membership-grid">
+
+      <!-- 個人賛助会員 -->
+      <div class="member-card reveal reveal-delay-2" style="position:relative">
+        <div class="member-type">INDIVIDUAL MEMBERSHIP</div>
+        <div class="member-name">個人賛助会員</div>
+        <div class="member-fee">¥10,000</div>
+        <div class="member-fee-note">年会費（税込）</div>
+        <ul class="member-benefits">
+          <li>会報誌の送付（年4回）</li>
+          <li>会員限定イベントへの優先参加</li>
+          <li>ダーチャ体験プログラム割引</li>
+          <li>設立記念証書のお送り</li>
+          <li>会員名簿への記載（希望者）</li>
+        </ul>
+        <a href="#" class="btn btn-primary">申し込む（準備中）</a>
+        <div class="coming-soon-overlay">
+          <div class="coming-soon-tag">COMING SOON</div>
+        </div>
+      </div>
+
+      <!-- 法人・団体賛助会員 -->
+      <div class="member-card reveal reveal-delay-3" style="position:relative">
+        <div class="member-type">CORPORATE MEMBERSHIP</div>
+        <div class="member-name">法人・団体<br>賛助会員</div>
+        <div class="member-fee">¥30,000〜</div>
+        <div class="member-fee-note">年会費（税込）/ 口数制</div>
+        <ul class="member-benefits">
+          <li>全ての個人会員特典</li>
+          <li>WEBサイト・広報物への法人名掲載</li>
+          <li>共催イベント・連携事業の優先相談</li>
+          <li>活動報告書の送付</li>
+          <li>総会へのオブザーバー参加</li>
+        </ul>
+        <a href="#" class="btn btn-outline">問い合わせる（準備中）</a>
+        <div class="coming-soon-overlay">
+          <div class="coming-soon-tag">COMING SOON</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SURVEY -->
+<section class="survey" id="survey">
+  <div class="section-inner">
+    <div class="survey-inner">
+      <div class="survey-text reveal">
+        <p class="section-tag">SURVEY</p>
+        <h2 class="section-title" style="color:var(--soil)">あなたの声を<br>お聞かせください。</h2>
+        <div class="divider"></div>
+        <p style="font-size:0.9rem;line-height:2.1;color:var(--bark);font-weight:300;margin-bottom:2rem">
+          日本ダーチャ協会の設立にあたり、農的生活・自然農法・ダーチャに関心をお持ちの皆さまのご意見・ご要望をお聞かせください。いただいた声は、協会の事業計画・活動方針の策定に活かします。
+        </p>
+        <div style="background:rgba(90,122,58,0.08);border-left:3px solid var(--sage);padding:1.2rem 1.5rem;margin-bottom:2rem">
+          <p style="font-size:0.82rem;color:var(--bark);line-height:1.9">
+            📋　所要時間：約5分<br>
+            🔒　回答は匿名で収集します<br>
+            📅　受付開始：近日公開予定
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="survey-form" style="position:relative">
+          <h3>アンケートフォーム</h3>
+          <p class="form-note">— ご意見・ご要望をお聞かせください —</p>
+
+          <div class="form-row">
+            <label class="form-label">お名前（任意）</label>
+            <input type="text" class="form-input" placeholder="山田 太郎">
+          </div>
+          <div class="form-row">
+            <label class="form-label">メールアドレス（任意）</label>
+            <input type="email" class="form-input" placeholder="example@email.com">
+          </div>
+          <div class="form-row">
+            <label class="form-label">お住まいの都道府県</label>
+            <select class="form-select">
+              <option value="">選択してください</option>
+              <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option>
+              <option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option>
+              <option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option>
+              <option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option>
+              <option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+              <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+              <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option>
+              <option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option>
+              <option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option>
+              <option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+              <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option>
+              <option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">ダーチャ・自然農法への関心度</label>
+            <select class="form-select">
+              <option value="">選択してください</option>
+              <option>非常に関心がある</option>
+              <option>関心がある</option>
+              <option>少し関心がある</option>
+              <option>これから知りたい</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">ご意見・ご要望</label>
+            <textarea class="form-textarea" placeholder="活動への期待、ご要望、お気づきの点など自由にご記入ください。"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">
+            送信する
+          </button>
+
+          <!-- Coming soon overlay -->
+          <div class="form-coming">
+            <div class="form-coming-icon">🌱</div>
+            <div class="form-coming-text">COMING SOON</div>
+            <div class="form-coming-sub">アンケートは近日公開予定です</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION TIMELINE -->
+<section class="timeline" id="vision">
+  <div class="section-inner">
+    <p class="section-tag reveal">ROADMAP</p>
+    <h2 class="section-title reveal reveal-delay-1">設立に向けた<br>ロードマップ。</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="timeline-items">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">PHASE 01　— 現在</div>
+        <div class="timeline-title">設立準備委員会の発足・WEBサイト公開</div>
+        <p class="timeline-desc">設立発起人の確保、定款・事業計画の策定、設立準備委員会の活動を開始。WEBサイトを公開し、広く賛同者を募ります。</p>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-date">PHASE 02　— 近日</div>
+        <div class="timeline-title">賛助会員募集・アンケート開始</div>
+        <p class="timeline-desc">賛助会員の申込受付を開始します。全国の関心者へのアンケート調査を実施し、ニーズの把握と事業計画の精緻化を図ります。</p>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-date">PHASE 03</div>
+        <div class="timeline-title">設立総会・認証申請</div>
+        <p class="timeline-desc">設立発起人10名以上が揃い次第、設立総会を開催。定款・役員・事業計画を承認し、福岡県へNPO法人の認証申請を行います。</p>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-date">PHASE 04</div>
+        <div class="timeline-title">法人設立・活動開始</div>
+        <p class="timeline-desc">認証取得後、法人登記を完了。体験プログラム・講演会・情報発信など、各種事業を本格的に展開します。日本全国にダーチャの輪を広げていきます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">日本ダーチャ協会 設立準備委員会</div>
+      <p class="footer-desc">
+        大地に根ざした農的生活・自然農法の文化を日本全国に広げ、持続可能な市民社会の実現を目指す特定非営利活動法人の設立を準備しています。
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>NAVIGATION</h4>
+      <ul>
+        <li>コンセプト</li>
+        <li>理念</li>
+        <li>賛助会員</li>
+        <li>アンケート</li>
+        <li>ロードマップ</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>INFORMATION</h4>
+      <ul>
+        <li>所在地：福岡県（予定）</li>
+        <li>設立形態：特定非営利活動法人</li>
+        <li>所轄庁：福岡県</li>
+        <li>設立準備中</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 日本ダーチャ協会 設立準備委員会</span>
+    <span>NPO法人設立準備中</span>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      if (window.scrollY >= sectionTop) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
